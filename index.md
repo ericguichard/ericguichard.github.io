@@ -6,7 +6,7 @@ My public repositories: tools I built to run my own notes and assistant, publish
 
 ## Writing
 
-- [Running a family office with Claude Code](family-office-with-claude-code.html): how one person runs a family office with Claude Code on a small server: memory that stays true (and where it drifts), skills, routines and guardrails. December 2026.
+- [Running a family office with Claude Code](family-office-with-claude-code.html): how one person runs a family office with Claude Code on a small server: memory that stays true and keeps the whole organisation consistent, skills, routines and guardrails. December 2026.
 
 ## Flux
 

@@ -115,42 +115,42 @@ The single most useful rule I wrote is this one: **a stale pending action execut
 
 ## Why check consistency, and where conflicts hide
 
-<!-- Section added 2026-12-08 (Eric: "add benefits of checking memory consistency, identify potential areas of conflict"). -->
+<!-- Section added 2026-12-08 (Eric: "add benefits of checking memory consistency, identify potential areas of conflict");
+     reworked the same evening (Eric: "remove conflicts which relate to the setup itself, show how it enforces clarity and
+     consistency across the organisation"). -->
 
-An agent reads its memory as fact. It does not hedge a sentence because the sentence is three weeks old. So a contradiction in memory does not stay a typo: it becomes an action. That is the case for checking consistency on a schedule rather than when something looks wrong.
+An agent reads its memory as fact. It does not hedge a sentence because the sentence is three weeks old. So a contradiction in memory does not stay a typo: it becomes an action, an email, a figure in a tax return. That is the case for checking consistency on a schedule rather than when something looks wrong.
 
 ### What checking buys
 
-- **Fewer confident mistakes.** The most expensive error is not a missing fact, it is a wrong one stated with certainty: an old amount quoted in an email, a closed task reopened, a renewal date that moved. A check catches the disagreement before the agent acts on either side of it.
-- **Cheaper fixes.** Drift found the week it appears is one edit. Found three months later, it has been copied into drafts, documents and other memories, and each copy needs finding.
-- **Trust in the short path.** When I know the store is checked, I can let a session act on what memory says instead of re-verifying every figure by hand. Consistency is what makes the memory worth having.
-- **A smaller, sharper context.** Checking surfaces duplicates as well as contradictions. Merging them shrinks what every session has to read, and the agent stops having to choose between two versions of the same rule.
-- **Safe publishing.** Some documents are generated from memory (a documentation map, a runbook). A check upstream keeps a contradiction from being published downstream.
-- **Early warning on structure.** A file that keeps refilling after each split, or an index that keeps drifting from its files, is a sign that the organisation itself is wrong, not just one fact.
+- **Fewer confident mistakes.** The most expensive error is not a missing fact, it is a wrong one stated with certainty: an old amount quoted to an accountant, a closed matter reopened with a bank, a renewal date that moved. A check catches the disagreement before anyone acts on either side of it.
+- **Cheaper fixes.** Drift found the week it appears is one edit. Found three months later, it has been copied into letters, spreadsheets and replies, and each copy needs finding and, sometimes, correcting with a third party.
+- **Trust in the short path.** When the memory is checked, a session can act on what it says instead of re-verifying every figure by hand. Consistency is what makes the memory worth having.
 
 ### Where conflicts come from
 
-After a few months, the conflicts I find fall into a small number of families. Knowing them tells you where to look first.
+In a family office, the conflicts that matter are about the affairs themselves, not the tooling. They fall into a few families.
 
-1. **A value restated outside its holder.** The classic one. A date or amount is copied "for convenience" into a second memory, the holder is updated, the copy is not. The fix is a link instead of a copy.
-2. **Counts and summaries in index lines.** "Rules file, 18 rules" is true until rule 19 is added. Any number that describes another file is a snapshot and goes stale silently. My last check found exactly this.
-3. **Status that moved elsewhere.** A memory says "waiting for the reply" while the reply arrived in the mailbox, or the open-items sheet says done while the memory still says pending. Status belongs in one place, and every other mention links to it.
-4. **Memory against the live system.** Paths, command names, flags, permissions and configuration change in code, and the memory describing them does not follow. Renaming one internal tool recently touched about 80 memories, several scripts, two permission entries and the desktop shortcuts on a laptop. Anything missed would have kept pointing at a path that no longer exists.
-5. **History that must not be "fixed".** The opposite trap. Frozen archives and machine-written session summaries record what was true at the time. A bulk find-and-replace that updates them rewrites history and makes old decisions look like they were taken under today's names. A consistency pass has to know which files are allowed to change.
-6. **Cross-project facts.** The same person, account or company appears in several projects, each written in its own session. Two projects can each hold a correct but different version of the same thing because they were updated on different days.
-7. **Relative time.** "Next week", "yesterday", "still pending" are true only on the day they were written. Every date in memory is absolute, and every pending item carries how to re-check it.
-8. **Superseded text left in place.** A new rule is written below an old one without striking the old one. Both read as current. Strike first, purge later, never leave two live versions.
-9. **Concurrent sessions.** Two sessions editing the same file a few minutes apart can each overwrite the other's change. The loss is invisible unless something compares the result with git history.
-10. **Duplicated rules with drift.** The same rule written in two files in slightly different words. Over time the wording diverges and the agent follows whichever one it read last.
+1. **The same figure in two places.** A valuation, a loan balance or a tax base is copied into a second project "for convenience". The original is updated after the accountant's review, the copy is not, and the next declaration uses the copy.
+2. **The same person or entity seen from several projects.** A company appears in the tax file, the property file and the bank file; a family member appears in their own affairs and in a gift or an inheritance. Each project is updated on its own day, and two correct-looking versions of one address, shareholding or residence status coexist.
+3. **Status that moved elsewhere.** A note says "waiting for the bank's reply" while the reply is already in the mailbox; the task list says done while the project notes still say pending. The next session follows whichever it reads first.
+4. **Decisions without their reason.** A choice (a filing method, an insurer, a structure for a holding) is recorded, but not why. Months later, a different adviser suggests the alternative and nothing shows it was already weighed and rejected.
+5. **Relative time.** "Next week", "after the meeting", "still pending" are true only on the day they were written. In a file that is read months later, they quietly become false.
+6. **Superseded instructions left in place.** A new arrangement with a bank or a tenant is written down without striking the old one. Both read as current.
+7. **What advisers were told.** The accountant, the notary and the bank each received figures at different dates. If memory does not record which version went to whom, the next exchange can contradict the last one.
 
-### How the check is layered
+### Clarity across the organisation
 
-- **Mechanical, every time.** A script checks links, orphans, index counts, timestamps and refill patterns after every memory write. It is fast and it never gets tired.
-- **Semantic, on demand.** The model reads the members of one project and flags contradictions and overlaps. It proposes fixes; nothing is applied without a yes.
-- **Cross-project, occasionally.** A deeper pass lists every date, amount and identifier that appears in more than one memory and checks that each copy agrees with its holder. It only looks at what changed since the last pass, so it stays affordable.
-- **Checked after fixing.** When a pass changes many files, a fresh reader that did not apply the fixes diffs the result against git. The first time I did this, it caught a wrong fix and a dozen sentences damaged by the cleanup itself.
+The checks are a means. The real effect is that the whole organisation, people, companies, properties, advisers, starts speaking with one voice.
 
-None of this makes memory true. It makes disagreement visible, which is the part a model cannot do for itself while it is busy acting on what it read.
+- **One name for each thing.** Every entity, account and property has one canonical name, used everywhere. Documents are filed as `date - issuer - subject`, with the date read inside the document. When two names refer to the same thing, the check surfaces it and one wins.
+- **One figure of record.** Each amount that matters has a single holder, and the holder says where the figure came from (a statement, an assessment, a signed deed). Every letter, worksheet or reply quotes that holder. Advisers stop receiving slightly different numbers from the same family.
+- **Every outgoing message is checked against the record.** Before any email to a third party is approved, its figures and attachments are compared with their holders and with an independent source. A consistency check upstream is what makes that comparison quick.
+- **Decisions carry their why.** A decision is recorded with its reason and its date, so the next person, adviser or session can see that it was a choice, not an accident, and can reopen it deliberately rather than by drift.
+- **Open matters are in one list.** Every open item, across every entity, sits in one table with an owner and a date to check it. Nothing is open in one file and closed in another.
+- **A clean handover.** Because the record is consistent, a new accountant, a family member taking over a file, or simply me after a holiday, can start from the current state without reconstructing it from mail threads.
+
+None of this makes the memory true. It makes disagreement visible early, while it is still one edit and not yet a letter to correct.
 
 ## Open items live outside memory
 
