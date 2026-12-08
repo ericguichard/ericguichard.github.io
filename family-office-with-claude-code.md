@@ -2,8 +2,6 @@
 title: "Running a family office with Claude Code"
 ---
 
-# Running a family office with Claude Code
-
 Most of what gets written about Claude Code is about writing software. I use it for something else: it runs a family office.
 
 By family office I mean the work that a family's finances and affairs generate once they span several people, entities and countries: investments to follow, companies and properties to administer, tax returns to prepare, accountants, banks and advisers to answer, and the paperwork of each family member. Traditionally that takes a small team. In my case it takes one person and Claude Code, running on a small cloud server, one terminal session per project, plus the infrastructure the whole thing depends on.
