@@ -4,6 +4,10 @@ title: Eric Guichard
 
 My public repositories: tools I built to run my own notes and assistant, published in case they help someone else.
 
+## Writing
+
+- [Running a family office with Claude Code](family-office-with-claude-code.html): how one person runs a family office with Claude Code on a small server: memory that stays true, skills, routines and guardrails. December 2026.
+
 ## Flux
 
 **A personal AI assistant built on a second-brain structure, designed security first: anything goes in, in any form, and comes back at the depth you need, but nothing goes out without you.**
