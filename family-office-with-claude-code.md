@@ -207,6 +207,21 @@ What I did instead was borrow single ideas and write them for my own setup. The 
 
 My advice: do not install a framework until your own workflow is clear enough that you can say exactly what it would replace.
 
+## Not locked in
+
+A side effect of these choices is that the system is model-agnostic. Almost nothing in it depends on Claude Code being the agent that reads it.
+
+- **The memory is plain Markdown in git.** No database, no embeddings, no proprietary format. Any editor opens it, and any agent that can read files can follow the same index.
+- **The connectors speak MCP**, an open protocol. Other agents, such as OpenAI's Codex CLI, Google's Gemini CLI or Cursor, can use the same servers with a copy of the configuration.
+- **The procedures are text.** A skill is a Markdown file plus a short script. Another agent can be told "follow this file" and get the same steps.
+- **The automation is ordinary Linux.** Cron jobs, scripts and containers do not care which model is on the other end.
+
+What would not carry over is the harness itself. The hooks that block a secret from being printed or check a draft before it reaches a third party are Claude Code features, and so are the skills as `/commands` and the automatic loading of the index. Moving would mean rebuilding those safety rails first, before the first real session, not after.
+
+The other decision is about data, not software. The memory holds family and financial information, so a replacement has to be a provider whose data terms I have read and accept, not whichever model is cheapest that week.
+
+I keep a one-page "portable mode" note in the repository: what carries over, which hooks to rebuild in what order, and a switch checklist. I hope never to need it. Writing it was a good test of the design: the list of what would break turned out to be short.
+
 ## Costs and what does not work yet
 
 This is not free. The upkeep is real:
@@ -224,5 +239,6 @@ If you use Claude Code across several projects, these are the ideas I would star
 3. **Guardrails as hooks**, not as instructions the model may or may not follow.
 4. **Start and end every session with a ritual**, so the agent always begins from a known state.
 5. **Say no to frameworks** until your own workflow is clear; then borrow single ideas.
+6. **Keep the knowledge in plain files and open protocols**, so that the agent is replaceable and the memory is not.
 
-None of this needs anything beyond Claude Code itself, a few short scripts and the discipline to write things down in one place.
+None of this needs more than an agent that can read files, a few short scripts and the discipline to write things down in one place.
